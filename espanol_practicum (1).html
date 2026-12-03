@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Español — практикум</title>
+<style>
+:root{--red:#b83a32;--gold:#e5ad4e;--ink:#28323a;--cream:#fff8ed;--green:#466b58;--pink:#f5e2d9}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Trebuchet MS",Arial,sans-serif}
+header{position:relative;overflow:hidden;padding:56px 22px 48px;text-align:center;color:#fff;background:linear-gradient(125deg,#8e2929,#c64b3b 55%,#e0a34a)}
+header:before,header:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;width:260px;height:260px;animation:float 9s ease-in-out infinite}
+header:before{left:-90px;top:-150px}header:after{right:-70px;bottom:-180px;animation-delay:-4s}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);letter-spacing:.04em;margin:0}
+header p{margin:10px auto 0;max-width:620px;color:#fff3df}
+.ornament{color:#f7d58d;letter-spacing:.5em;font-size:1.2rem;margin-bottom:8px}
+main{width:min(980px,calc(100% - 32px));margin:32px auto 70px}
+.intro{background:#fff;border-left:5px solid var(--gold);padding:16px 20px;border-radius:12px;box-shadow:0 8px 24px #593a1b10;margin-bottom:24px}
+.task{background:#fff;border:1px solid #eadccc;border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 10px 28px #6c3b2010;animation:rise .7s both}
+.task:nth-of-type(3){animation-delay:.08s}.task:nth-of-type(4){animation-delay:.16s}.task:nth-of-type(5){animation-delay:.24s}
+h2{font: bold 1.55rem Georgia,serif;color:var(--red);margin:0 0 5px}
+h3{font: bold 1.1rem Georgia,serif;color:var(--green);margin:22px 0 8px}
+.tag{display:inline-block;background:#f8e9d1;color:#80501f;border-radius:20px;padding:3px 10px;font-size:.78rem;margin-bottom:10px}
+.prompt{padding:10px 13px;background:#fff9f1;border-radius:10px;margin:9px 0}
+input[type=text]{font:inherit;border:0;border-bottom:2px solid #d5ad76;background:transparent;min-width:120px;max-width:100%;padding:3px 5px;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--red)}
+.word{display:inline-block;margin:7px 8px 7px 0;padding:8px 13px;border:1px solid #e8d7c3;border-radius:9px;background:#fffaf4}
+.word label{cursor:pointer}
+button{border:0;border-radius:25px;padding:10px 19px;background:var(--red);color:white;font-weight:bold;font-size:.95rem;cursor:pointer;margin:12px 8px 0 0;transition:transform .2s,background .2s}
+button:hover{background:#8e2929;transform:translateY(-2px)}
+button.secondary{background:var(--green)}
+.feedback{font-weight:bold;margin:10px 0 0;min-height:1.5em}
+.correct{color:#2e7950}.wrong{color:#b83a32}
+.hint{font-size:.9rem;color:#6b6b65}
+.question{padding:8px 0;border-bottom:1px dashed #eadccc}
+.family{width:100%;max-width:560px;display:block;margin:15px auto;background:#f8ead8;border-radius:15px}
+details{margin-top:16px;background:#f8f2e9;border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;color:var(--green);font-weight:bold}
+footer{text-align:center;color:#8a7767;padding:20px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(18px) rotate(12deg)}}
+@media(max-width:600px){.task{padding:18px}header{padding:42px 18px}.word{margin:5px 3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ornament">SOL · ARTE · ESPAÑOL</div>
+  <h1>¡Hablemos español!</h1>
+  <p>Грамматика, лексика, ударения и разговорная практика</p>
+</header>
+<main>
+<div class="intro"><strong>Как работать:</strong> выполните задания, нажмите «Проверить», а затем откройте подсказки с ответами. В устных заданиях отвечайте полными предложениями на испанском.</div>
+
+<section class="task">
+<span class="tag">Задание 1 · Грамматика</span>
+<h2>Согласование прилагательного</h2>
+<p>Вставьте правильную форму прилагательного <em>inteligente</em>.</p>
+<div class="prompt">El gato Gustavo es <input data-answer="inteligente" aria-label="Ответ 1">.</div>
+<div class="prompt">La gata Marta es <input data-answer="inteligente" aria-label="Ответ 2">.</div>
+<div class="prompt">Los gatos Bruno y Oreo son <input data-answer="inteligentes" aria-label="Ответ 3">.</div>
+<div class="prompt">Las gatas Mía y Paula son <input data-answer="inteligentes" aria-label="Ответ 4">.</div>
+<button onclick="checkInputs(this)">Проверить</button><p class="feedback" aria-live="polite"></p>
+<details><summary>Показать правило</summary><p><em>Inteligente</em> имеет одну форму для мужского и женского рода. Во множественном числе добавляется <strong>-s</strong>: <em>inteligentes</em>.</p></details>
+<h3>Похожее задание</h3>
+<p>Поставьте прилагательное <em>trabajador</em> в нужную форму.</p>
+<div class="prompt">Pablo es <input data-answer="trabajador">.</div>
+<div class="prompt">Ana es <input data-answer="trabajadora">.</div>
+<div class="prompt">Pablo y Luis son <input data-answer="trabajadores">.</div>
+<div class="prompt">Ana y Lucía son <input data-answer="trabajadoras">.</div>
+<button onclick="checkInputs(this)">Проверить</button><p class="feedback" aria-live="polite"></p>
+</section>
+
+<section class="task">
+<span class="tag">Задание 2 · Перевод</span>
+<h2>Переведите на испанский</h2>
+<p>Впишите перевод выделенного слова или выражения.</p>
+<div class="prompt">Я <strong>встаю</strong> рано. — <input data-answer="me levanto" placeholder="..."> temprano.</div>
+<div class="prompt">Утром мой друг Маноло и я <strong>гуляем</strong> в парке. — Por la mañana mi amigo Manolo y yo <input data-answer="paseamos" placeholder="..."> en el parque.</div>
+<div class="prompt">А после обеда <strong>у меня</strong> сиеста. — Y después de comer <input data-answer="tengo" placeholder="..."> la siesta.</div>
+<button onclick="checkInputs(this)">Проверить</button><p class="feedback" aria-live="polite"></p>
+<p class="hint">По-испански также естественно сказать: <em>Después de comer duermo la siesta</em> — «После обеда я сплю сиесту».</p>
+<h3>Похожее задание</h3>
+<div class="prompt">Я <strong>завтракаю</strong> в семь. — <input data-answer="desayuno"> a las siete.</div>
+<div class="prompt">По вечерам мы <strong>ужинаем</strong> дома. — Por las noches <input data-answer="cenamos"> en casa.</div>
+<div class="prompt">Моя сестра <strong>учится</strong> в университете. — Mi hermana <input data-answer="estudia"> en la universidad.</div>
+<button onclick="checkInputs(this)">Проверить</button><p class="feedback" aria-live="polite"></p>
+</section>
+
+<section class="task">
+<span class="tag">Задание 3 · Орфография</span>
+<h2>Где пишется графическое ударение?</h2>
+<p>Отметьте слова, в которых нужна письменная тильда (´).</p>
+<div id="accent-words">
+<span class="word"><label><input type="checkbox" data-correct="1"> oir</label></span>
+<span class="word"><label><input type="checkbox" data-correct="1"> agil</label></span>
+<span class="word"><label><input type="checkbox" data-correct="1"> arbol</label></span>
+<span class="word"><label><input type="checkbox" data-correct="1"> cientifico</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> persona</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> Juan</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> pintor</label></span>
+</div>
+<button onclick="checkAccent()">Проверить</button><p class="feedback" id="accent-feedback" aria-live="polite"></p>
+<details><summary>Ответы</summary><p><strong>oír, ágil, árbol, científico.</strong> Остальные слова пишутся без графического ударения.</p></details>
+<h3>Похожее задание</h3>
+<p>Отметьте слова, которым нужна тильда.</p>
+<div id="accent-words-2">
+<span class="word"><label><input type="checkbox" data-correct="1"> cafe</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> mesa</label></span>
+<span class="word"><label><input type="checkbox" data-correct="1"> lapiz</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> reloj</label></span>
+<span class="word"><label><input type="checkbox" data-correct="1"> musica</label></span>
+<span class="word"><label><input type="checkbox" data-correct="0"> ventana</label></span>
+</div>
+<button onclick="checkAccent('accent-words-2','accent-feedback-2')">Проверить</button><p class="feedback" id="accent-feedback-2" aria-live="polite"></p>
+<details><summary>Ответы</summary><p><strong>café, lápiz, música.</strong></p></details>
+</section>
+
+<section class="task">
+<span class="tag">Задание 4 · Говорение</span>
+<h2>Vamos a hablar un poco en español</h2>
+<p>Ответьте на вопросы полными предложениями. Постарайтесь говорить без подготовки.</p>
+<div class="question">¿Cómo te llamas?</div>
+<div class="question">¿Trabajas o estudias? ¿Dónde estudias?</div>
+<div class="question">¿Te gustan tus estudios?</div>
+<div class="question">¿Dónde trabajas? ¿Te gusta tu trabajo?</div>
+<div class="question">¿Qué te gusta hacer en tu tiempo libre?</div>
+<div class="question">¿Por qué aprendes español?</div>
+<div class="question">¿Qué planes tienes para el fin de semana? ¿Qué vas a hacer?</div>
+<h3>Похожее задание · Mi rutina y mis gustos</h3>
+<div class="question">¿A qué hora te levantas normalmente?</div>
+<div class="question">¿Qué desayunas y dónde comes?</div>
+<div class="question">¿Con quién pasas tu tiempo libre?</div>
+<div class="question">¿Qué tipo de música, películas o libros te gustan?</div>
+<div class="question">¿Qué lugar de España o Latinoamérica quieres visitar? ¿Por qué?</div>
+<div class="question">¿Qué vas a hacer mañana?</div>
+<details><summary>Полезные фразы</summary><p><em>Me llamo… · Soy estudiante · Trabajo en… · Me gusta… · En mi tiempo libre… · Aprendo español porque… · Este fin de semana voy a…</em></p></details>
+</section>
+
+<section class="task">
+<span class="tag">Задание 5 · Описание картинки</span>
+<h2>Describe a la familia</h2>
+<p>Посмотрите на иллюстрацию и опишите семью по-испански. Упомяните, кто изображён, как они выглядят, что делают и где находятся.</p>
+<svg class="family" viewBox="0 0 560 300" role="img" aria-label="Иллюстрация семьи из четырёх человек в гостиной">
+<rect x="0" y="0" width="560" height="300" rx="15" fill="#f6e4cc"/>
+<rect x="32" y="25" width="496" height="180" rx="8" fill="#fdf5e9"/>
+<rect x="52" y="43" width="110" height="100" rx="5" fill="#9fc6c1"/><path d="M107 43v100M52 93h110" stroke="#fff4e5" stroke-width="6"/>
+<circle cx="430" cy="68" r="25" fill="#e8b65f"/><path d="M430 28v-12m0 104v-12m-40-40h-12m104 0h-12m-68-28-9-9m74 74-9-9m0-56 9-9m-74 74 9-9" stroke="#e8b65f" stroke-width="4" stroke-linecap="round"/>
+<rect x="120" y="176" width="320" height="66" rx="15" fill="#b85b49"/><rect x="140" y="158" width="280" height="44" rx="14" fill="#d47a61"/>
+<g><circle cx="208" cy="116" r="27" fill="#d69a72"/><path d="M181 112q4-43 53-27l8 24q-25-16-61 3" fill="#513b32"/><path d="M174 151q34-22 68 0l15 47h-98z" fill="#456b59"/></g>
+<g><circle cx="337" cy="111" r="25" fill="#e3b18a"/><path d="M311 105q6-39 49-20l8 29q-26-18-57-2" fill="#7a4a35"/><path d="M303 148q33-22 68 0l13 50h-94z" fill="#d5a348"/></g>
+<g><circle cx="267" cy="170" r="17" fill="#d69a72"/><path d="M250 166q3-27 33-14l3 15q-16-8-36-1" fill="#513b32"/><path d="M247 190q20-14 40 0l8 29h-57z" fill="#6c8caa"/></g>
+<g><circle cx="386" cy="171" r="16" fill="#e3b18a"/><path d="M370 168q4-26 31-13l3 14q-17-8-34-1" fill="#8b583e"/><path d="M367 190q19-13 38 0l7 29h-52z" fill="#b85b49"/></g>
+<path d="M25 242h510" stroke="#c99d6d" stroke-width="5"/><rect x="40" y="248" width="480" height="36" rx="5" fill="#d9b78c"/>
+</svg>
+<div class="question">¿Cuántas personas hay en la imagen?</div>
+<div class="question">¿Quiénes forman la familia?</div>
+<div class="question">¿Dónde están? ¿Qué hacen?</div>
+<div class="question">¿De qué color es la ropa de cada persona?</div>
+<div class="question">¿Crees que están contentos? ¿Por qué?</div>
+<h3>Похожее задание · Describe otra familia</h3>
+<p>Представьте фотографию семьи на пикнике в парке. Опишите её: сколько человек, кто они друг другу, что едят и пьют, какая погода и какое у них настроение.</p>
+<details><summary>Полезные слова и конструкции</summary><p><em>Hay… · En la foto veo… · A la izquierda / a la derecha… · En el centro… · Está / están… · Lleva una camiseta… · Parece que… · Están hablando / comiendo / sonriendo.</em></p></details>
+</section>
+<footer>Un paso cada día — ¡y hablarás español con confianza!</footer>
+</main>
+<script>
+function checkInputs(button){
+ const section=button.closest('.task');
+ const inputs=[...button.parentElement.querySelectorAll('input[data-answer]')];
+ let ok=0;
+ inputs.forEach(input=>{
+   const expected=input.dataset.answer.trim().toLocaleLowerCase('es');
+   const actual=input.value.trim().toLocaleLowerCase('es');
+   input.style.borderColor=actual===expected?'#3f9466':'#b83a32';
+   if(actual===expected)ok++;
+ });
+ const feedback=button.nextElementSibling;
+ feedback.textContent=`Правильно: ${ok} из ${inputs.length}.`;
+ feedback.className='feedback '+(ok===inputs.length?'correct':'wrong');
+}
+function checkAccent(id='accent-words',feedbackId='accent-feedback'){
+ const root=document.getElementById(id);
+ const boxes=[...root.querySelectorAll('input[type=checkbox]')];
+ let correct=0;
+ boxes.forEach(box=>{
+   const right=box.dataset.correct==='1';
+   if(box.checked===right)correct++;
+ });
+ const out=document.getElementById(feedbackId);
+ out.textContent=`Правильно отмечено: ${correct} из ${boxes.length}.`;
+ out.className='feedback '+(correct===boxes.length?'correct':'wrong');
+}
+</script>
+</body>
+</html>
